@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "name": "Biryani",
+        "slug": "biryani",
+        "image": "/images/categories/biryani.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Karahi",
+        "slug": "karahi",
+        "image": "/images/categories/karahi.jpg"
+    },
+    {
+        "id": 3,
+        "name": "Desserts",
+        "slug": "desserts",
+        "image": "/images/categories/desserts.jpg"
+    },
+    {
+        "id": 4,
+        "name": "Frozen Food",
+        "slug": "frozen-food",
+        "image": "/images/categories/frozen-food.jpg"
+    },
+    {
+        "id": 5,
+        "name": "Drinks",
+        "slug": "drinks",
+        "image": "/images/categories/drinks.jpg"
+    }
+]

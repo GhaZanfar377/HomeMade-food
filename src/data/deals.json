@@ -1,0 +1,84 @@
+[
+    {
+        "id": 1,
+        "title": "Family Biryani Combo",
+        "description": "2 Chicken Biryani and 2 Mango Lassi at a special price.",
+        "type": "combo",
+        "promo_code": null,
+        "discount_value": null,
+        "combo_price": 1100,
+        "min_order_amount": null,
+        "items": [
+            {
+                "dish_id": 1,
+                "quantity": 2
+            },
+            {
+                "dish_id": 20,
+                "quantity": 2
+            }
+        ],
+        "image": "/images/deals/family-biryani-combo.jpg",
+        "start_date": "2026-01-01",
+        "end_date": "2027-12-31",
+        "is_active": true
+    },
+    {
+        "id": 2,
+        "title": "Karahi Feast Combo",
+        "description": "Chicken Karahi, 2 Meethi Lassi and Gulab Jamun together.",
+        "type": "combo",
+        "promo_code": null,
+        "discount_value": null,
+        "combo_price": 2100,
+        "min_order_amount": null,
+        "items": [
+            {
+                "dish_id": 6,
+                "quantity": 1
+            },
+            {
+                "dish_id": 21,
+                "quantity": 2
+            },
+            {
+                "dish_id": 12,
+                "quantity": 1
+            }
+        ],
+        "image": "/images/deals/karahi-feast-combo.jpg",
+        "start_date": "2026-01-01",
+        "end_date": "2027-12-31",
+        "is_active": true
+    },
+    {
+        "id": 3,
+        "title": "10% Off Your Order",
+        "description": "Use code SAVE10 and get 10% off on orders above Rs. 1,000.",
+        "type": "percentage",
+        "promo_code": "SAVE10",
+        "discount_value": 10,
+        "combo_price": null,
+        "min_order_amount": 1000,
+        "items": [],
+        "image": "/images/deals/save10.jpg",
+        "start_date": "2026-01-01",
+        "end_date": "2027-12-31",
+        "is_active": true
+    },
+    {
+        "id": 4,
+        "title": "Welcome Rs. 200 Off",
+        "description": "New customer? Use code WELCOME200 and get Rs. 200 off.",
+        "type": "fixed",
+        "promo_code": "WELCOME200",
+        "discount_value": 200,
+        "combo_price": null,
+        "min_order_amount": 800,
+        "items": [],
+        "image": "/images/deals/welcome200.jpg",
+        "start_date": "2026-01-01",
+        "end_date": "2027-12-31",
+        "is_active": true
+    }
+]

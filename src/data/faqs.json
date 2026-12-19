@@ -1,0 +1,27 @@
+[
+    {
+        "id": 1,
+        "question": "How do I place an order?",
+        "answer": "Add dishes to your cart and press 'Order on WhatsApp'. A ready message will open in WhatsApp. Just press send."
+    },
+    {
+        "id": 2,
+        "question": "What is the minimum order amount?",
+        "answer": "The minimum order is Rs. 800, not counting the delivery charges."
+    },
+    {
+        "id": 3,
+        "question": "How much are the delivery charges?",
+        "answer": "Delivery is a flat Rs. 150 for every order."
+    },
+    {
+        "id": 4,
+        "question": "Until what time can I pre-order for tomorrow?",
+        "answer": "Pre-orders for the next day are accepted until 2:00 PM today."
+    },
+    {
+        "id": 5,
+        "question": "How do I pay?",
+        "answer": "You pay in cash on delivery. We confirm everything with you on WhatsApp first."
+    }
+]
