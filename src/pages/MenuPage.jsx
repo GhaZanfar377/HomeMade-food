@@ -10,6 +10,7 @@ import CategoryTabs from "../components/menu/CategoryTabs";
 import SearchBar from "../components/menu/SearchBar";
 import FilterBar from "../components/menu/FilterBar";
 import DishCard from "../components/menu/DishCard";
+import DishModal from "../components/menu/DishModal";
 import "./MenuPage.css";
 
 function MenuPage() {
@@ -19,8 +20,8 @@ function MenuPage() {
   const dealsReq = useFetch(getDeals);
 
   // TEMPORARY: replace with `const { addToCart } = useCart();` when the cart is ready
-  function addToCart(dish) {
-    console.log("Add to cart (temporary):", dish.name);
+  function addToCart(dish, quantity = 1) {
+    console.log("Add to cart (temporary):", dish.name, "x", quantity);
   }
 
   // 2) Filter state (only these are state)
@@ -29,6 +30,9 @@ function MenuPage() {
   const [vegOnly, setVegOnly] = useState(false);
   const [maxPrice, setMaxPrice] = useState("any");
   const [dealsOnly, setDealsOnly] = useState(false);
+
+  // The dish whose popup is open (null = no popup)
+  const [selectedDish, setSelectedDish] = useState(null);
 
   const loading =
     dishesReq.loading || categoriesReq.loading || dealsReq.loading;
@@ -41,9 +45,15 @@ function MenuPage() {
     dealsReq.refetch();
   }
 
-  // Later this will open the dish popup
+  // Card click opens the popup
   function handleSelect(dish) {
-    console.log("Selected dish:", dish);
+    setSelectedDish(dish);
+  }
+
+  // Add from the popup, then close it
+  function handleModalAdd(dish, quantity) {
+    addToCart(dish, quantity);
+    setSelectedDish(null);
   }
 
   if (loading) return <Loader />;
@@ -125,6 +135,13 @@ function MenuPage() {
             />
           ))}
         </div>
+      )}
+      {selectedDish && (
+        <DishModal
+          dish={selectedDish}
+          onClose={() => setSelectedDish(null)}
+          onAdd={handleModalAdd}
+        />
       )}
     </main>
   );

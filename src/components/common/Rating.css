@@ -1,0 +1,16 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rating-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #f5a623; /* gold */
+}
+
+.rating-number {
+  font-size: 14px;
+  color: #555;
+}
