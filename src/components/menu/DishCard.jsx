@@ -1,16 +1,24 @@
+import { useState } from "react";
 import { FaUtensils, FaStar, FaPlus } from "react-icons/fa";
 import { formatPrice } from "../../utils/formatPrice";
+import { useCart } from "../../context/CartContext";
 import "./DishCard.css";
 
 // onSelect = card click (popup later)
 // onAdd = Add button click
-function DishCard({ dish, onSelect, onAdd }) {
+function DishCard({ dish, onSelect }) {
   const soldOut = !dish.is_available;
+  const { addItem } = useCart();
+
+  // true for 1.5 seconds after adding, so the button shows "Added!"
+  const [added, setAdded] = useState(false);
 
   // Add button click should NOT open the popup
   function handleAdd(e) {
     e.stopPropagation();
-    onAdd(dish);
+    addItem({ ...dish, type: "dish" }); // type "dish" is needed for the cart
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1500);
   }
 
   // Lets keyboard users open the card with Enter
@@ -57,6 +65,8 @@ function DishCard({ dish, onSelect, onAdd }) {
           >
             {soldOut ? (
               "Unavailable"
+            ) : added ? (
+              "Added! ✅"
             ) : (
               <>
                 <FaPlus /> Add

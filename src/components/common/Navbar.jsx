@@ -1,13 +1,10 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { useCart } from "../../context/CartContext";
 import "./Navbar.css";
-
 // Change these to your real kitchen name and emoji
 const KITCHEN_NAME = "Home Kitchen";
 const KITCHEN_EMOJI = "🍛";
-
-// Temporary number. Later this will come from the cart context
-const itemCount = 0;
 
 const navLinks = [
   { to: "/", label: "Home", end: true },
@@ -19,6 +16,9 @@ const navLinks = [
 ];
 
 function Navbar() {
+  // Real number from the cart
+  const { itemCount } = useCart();
+
   // true = mobile menu is open
   const [menuOpen, setMenuOpen] = useState(false);
 

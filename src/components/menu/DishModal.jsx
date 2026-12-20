@@ -3,6 +3,7 @@ import { FaTimes, FaMinus, FaPlus, FaUtensils } from "react-icons/fa";
 import useFetch from "../../hooks/useFetch";
 import { getReviews } from "../../services/api";
 import { formatPrice } from "../../utils/formatPrice";
+import { useCart } from "../../context/CartContext";
 import Rating from "../common/Rating";
 import ReviewCard from "../reviews/ReviewCard";
 import "./DishModal.css";
@@ -10,9 +11,22 @@ import "./DishModal.css";
 const MIN_QTY = 1;
 const MAX_QTY = 20;
 
-function DishModal({ dish, onClose, onAdd }) {
+function DishModal({ dish, onClose }) {
   const [quantity, setQuantity] = useState(1);
   const soldOut = !dish.is_available;
+  const { addItem } = useCart();
+
+  // true for 1.5 seconds after adding, so the button shows "Added!"
+  const [added, setAdded] = useState(false);
+
+  // Add the chosen quantity to the cart, then show "Added!"
+  function handleAdd() {
+    addItem({ ...dish, type: "dish" }, quantity);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1500);
+  }
+
+  // Fetch reviews, then keep only this dish's reviewsconst soldOut = !dish.is_available;
 
   // Fetch reviews, then keep only this dish's reviews
   const reviewsReq = useFetch(getReviews);
@@ -137,9 +151,11 @@ function DishModal({ dish, onClose, onAdd }) {
             <button
               className="dish-modal-add"
               disabled={soldOut}
-              onClick={() => onAdd(dish, quantity)}
+              onClick={handleAdd}
             >
-              Add to cart · {formatPrice(dish.price * quantity)}
+              {added
+                ? "Added! ✅"
+                : `Add to cart · ${formatPrice(dish.price * quantity)}`}
             </button>
           </div>
         </div>
