@@ -2,7 +2,8 @@ import { useState } from "react";
 import { FaRegFrown } from "react-icons/fa";
 import useFetch from "../hooks/useFetch";
 import { getDishes, getCategories, getDeals } from "../services/api";
-// import { useCart } from "../context/CartContext"; // TODO: turn on when the cart is ready
+import { useCart } from "../context/CartContext";
+import PreorderNotice from "../components/common/PreorderNotice";
 
 import Loader from "../components/common/Loader";
 import ErrorMessage from "../components/common/ErrorMessage";
@@ -19,9 +20,11 @@ function MenuPage() {
   const categoriesReq = useFetch(getCategories);
   const dealsReq = useFetch(getDeals);
 
-  // TEMPORARY: replace with `const { addToCart } = useCart();` when the cart is ready
+  const { addItem } = useCart();
+
+  // Tell the cart that this item is a dish
   function addToCart(dish, quantity = 1) {
-    console.log("Add to cart (temporary):", dish.name, "x", quantity);
+    addItem({ ...dish, type: "dish" }, quantity);
   }
 
   // 2) Filter state (only these are state)
@@ -101,6 +104,8 @@ function MenuPage() {
   return (
     <main className="menu-page">
       <h1 className="menu-page-title">Our Menu</h1>
+
+      <PreorderNotice />
 
       <SearchBar value={search} onChange={setSearch} />
 

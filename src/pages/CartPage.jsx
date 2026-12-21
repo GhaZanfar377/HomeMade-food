@@ -7,10 +7,8 @@ import PromoCodeBox from "../components/cart/PromoCodeBox";
 import { calculateDiscount, calculateTotal } from "../utils/pricing";
 import { formatPrice } from "../utils/formatPrice";
 import "./CartPage.css";
-
-// Change these numbers as you like
-const DELIVERY_CHARGES = 150;
-const MINIMUM_ORDER = 1000;
+import { DELIVERY_CHARGES, MINIMUM_ORDER } from "../utils/cartRules";
+import PreorderNotice from "../components/common/PreorderNotice";
 
 function CartPage() {
   const { items, subtotal, promo, setQuantity, removeItem, clearCart } =
@@ -59,7 +57,7 @@ function CartPage() {
         Clear cart
       </button>
 
-      {/* ===== STEP 10: PreorderNotice GOES HERE ===== */}
+      <PreorderNotice />
 
       <PromoCodeBox />
 
