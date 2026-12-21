@@ -1,0 +1,45 @@
+.promo-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.promo-box p {
+  width: 100%;
+}
+
+.promo-box .promo-box__applied {
+  width: auto;
+  flex: 1;
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.promo-box__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+.promo-box__button,
+.promo-box__remove {
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font: inherit;
+  cursor: pointer;
+}
+
+.promo-box__remove {
+  background: transparent;
+  color: var(--color-primary);
+}

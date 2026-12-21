@@ -1,12 +1,41 @@
-import usePageTitle from "../hooks/usePageTitle";
+import useFetch from "../hooks/useFetch";
+import { getDeals, getDishes } from "../services/api";
+import { isDealActive } from "../utils/isDealActive";
+import DealCard from "../components/deals/DealCard";
+import "./DealsPage.css";
 
 function DealsPage() {
-  usePageTitle("Deals");
+  const deals = useFetch(getDeals);
+  const dishes = useFetch(getDishes);
+
+  if (deals.loading || dishes.loading) {
+    return <main className="deals-page">Loading tasty deals...</main>;
+  }
+
+  if (deals.error || dishes.error) {
+    return (
+      <main className="deals-page" role="alert">
+        {deals.error || dishes.error}
+      </main>
+    );
+  }
+
+  const activeDeals = deals.data.filter(isDealActive);
 
   return (
-    <div className="container">
+    <main className="deals-page">
       <h1>Deals</h1>
-    </div>
+
+      {activeDeals.length === 0 ? (
+        <p>No deals right now. Please check again soon.</p>
+      ) : (
+        <div className="deals-page__grid">
+          {activeDeals.map((deal) => (
+            <DealCard key={deal.id} deal={deal} dishes={dishes.data} />
+          ))}
+        </div>
+      )}
+    </main>
   );
 }
 

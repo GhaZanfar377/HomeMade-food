@@ -149,7 +149,12 @@ export function CartProvider({ children }) {
   const applyPromo = (promo) =>
     dispatch({
       type: "APPLY_PROMO",
-      payload: { code: promo.code, type: promo.type, value: promo.value },
+      payload: {
+        code: promo.code,
+        type: promo.type,
+        value: promo.value,
+        min_order_amount: promo.min_order_amount,
+      },
     });
 
   const removePromo = () => dispatch({ type: "REMOVE_PROMO" });

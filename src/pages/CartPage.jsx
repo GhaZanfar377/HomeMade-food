@@ -3,6 +3,7 @@ import { FiShoppingCart } from "react-icons/fi";
 import { useCart } from "../context/CartContext";
 import CartItem from "../components/cart/CartItem";
 import CartSummary from "../components/cart/CartSummary";
+import PromoCodeBox from "../components/cart/PromoCodeBox";
 import { calculateDiscount, calculateTotal } from "../utils/pricing";
 import { formatPrice } from "../utils/formatPrice";
 import "./CartPage.css";
@@ -30,7 +31,9 @@ function CartPage() {
   }
 
   const delivery = DELIVERY_CHARGES;
-  const discount = calculateDiscount(subtotal, promo);
+  // No discount if the cart is below the code's minimum
+  const promoAllowed = promo && subtotal >= (promo.min_order_amount || 0);
+  const discount = calculateDiscount(subtotal, promoAllowed ? promo : null);
   const total = calculateTotal(subtotal, discount, delivery);
   const missing = MINIMUM_ORDER - subtotal;
   const isBelowMinimum = missing > 0;
@@ -58,7 +61,7 @@ function CartPage() {
 
       {/* ===== STEP 10: PreorderNotice GOES HERE ===== */}
 
-      {/* ===== STEP 9: PROMO CODE BOX GOES HERE ===== */}
+      <PromoCodeBox />
 
       <CartSummary
         subtotal={subtotal}

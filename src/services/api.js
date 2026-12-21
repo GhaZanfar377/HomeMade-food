@@ -4,6 +4,8 @@ import deals from "../data/deals.json";
 import reviews from "../data/reviews.json";
 import deliverySlots from "../data/deliverySlots.json";
 import faqs from "../data/faqs.json";
+import { isDealActive } from "../utils/isDealActive";
+
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";
 // fake waiting time so you can SEE your loaders while using mock data
@@ -30,4 +32,43 @@ export const getDeals = () => getList("/deals", deals);
 export const getReviews = () => getList("/reviews", reviews);
 export const getDeliverySlots = () => getList("/delivery-slots", deliverySlots);
 export const getFaqs = () => getList("/faqs", faqs);
-// validatePromo() is added at the bottom of this file in Step 9
+// Returns { valid, message, code, type, value, min_order_amount }
+export async function validatePromo(code, subtotal) {
+  const cleanCode = code.trim();
+
+  if (!USE_MOCK) {
+    return request("/promo/validate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: cleanCode, subtotal }),
+    });
+  }
+
+  await wait();
+
+  const wanted = cleanCode.toLowerCase();
+  const deal = deals.find(
+    (d) => d.type !== "combo" && d.promo_code?.toLowerCase() === wanted,
+  );
+
+  if (!deal || !isDealActive(deal)) {
+    return { valid: false, message: "This code is not valid or has expired" };
+  }
+
+  if (subtotal < deal.min_order_amount) {
+    const missing = deal.min_order_amount - subtotal;
+    return {
+      valid: false,
+      message: `Add Rs. ${missing.toLocaleString("en-PK")} more to use this code.`,
+    };
+  }
+
+  return {
+    valid: true,
+    message: "Promo code applied!",
+    code: deal.promo_code,
+    type: deal.type,
+    value: deal.discount_value,
+    min_order_amount: deal.min_order_amount,
+  };
+}
