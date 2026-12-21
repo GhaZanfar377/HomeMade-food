@@ -37,3 +37,77 @@
   font: inherit;
   cursor: pointer;
 }
+
+.checkout-page__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.checkout-page__group legend {
+  margin-bottom: var(--space-2);
+}
+
+.checkout-page__chip {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Hide the round radio dot, keep it usable */
+.checkout-page__form .checkout-page__chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+}
+
+.checkout-page__chip span {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  font-size: var(--font-size-sm);
+}
+
+.checkout-page__chip input:checked + span {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.checkout-page__chip input:disabled + span {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.checkout-page__chip input:focus-visible + span {
+  outline: 3px solid var(--color-accent);
+}
+
+/* Three equal boxes */
+.checkout-page__group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.checkout-page__chip span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 3.5rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.checkout-page__form input[type="time"] {
+  min-width: 0;
+  min-height: 3rem;
+}

@@ -4,6 +4,7 @@ import deals from "../data/deals.json";
 import reviews from "../data/reviews.json";
 import deliverySlots from "../data/deliverySlots.json";
 import faqs from "../data/faqs.json";
+import cookProfile from "../data/cookProfile.json";
 import { isDealActive } from "../utils/isDealActive";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
@@ -32,6 +33,9 @@ export const getDeals = () => getList("/deals", deals);
 export const getReviews = () => getList("/reviews", reviews);
 export const getDeliverySlots = () => getList("/delivery-slots", deliverySlots);
 export const getFaqs = () => getList("/faqs", faqs);
+// No backend for this: always read the local JSON file
+export const getCookProfile = () => Promise.resolve(cookProfile);
+
 // Returns { valid, message, code, type, value, min_order_amount }
 export async function validatePromo(code, subtotal) {
   const cleanCode = code.trim();

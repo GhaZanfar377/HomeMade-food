@@ -1,12 +1,14 @@
 import { useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
+import {
+  buildWhatsAppMessage,
+  buildWhatsAppLink,
+} from "../utils/buildWhatsAppMessage";
 import useFetch from "../hooks/useFetch";
-import { getDeliverySlots } from "../services/api";
+import { getCookProfile } from "../services/api";
 import { useCart } from "../context/CartContext";
 import CartSummary from "../components/cart/CartSummary";
-import ErrorMessage from "../components/common/ErrorMessage";
-import { toDateInputValue } from "../utils/dateHelpers";
-import { isSlotAvailable } from "../utils/slots";
+import { toDateInputValue, to12Hour } from "../utils/dateHelpers";
 import { validateCheckout } from "../utils/validators";
 import { calculateDiscount, calculateTotal } from "../utils/pricing";
 import { DELIVERY_CHARGES, MINIMUM_ORDER } from "../utils/cartRules";
@@ -30,9 +32,40 @@ function getDateOptions() {
   });
 }
 
+// Delivery rules: change these for your client
+const OPEN_TIME = "13:00";
+const CLOSE_TIME = "21:00";
+const NOTICE_MINUTES = 120;
+
+// "17:30" becomes 1050 minutes
+function toMinutes(time) {
+  const [hour, minute] = time.split(":").map(Number);
+  return hour * 60 + minute;
+}
+
+// Returns an error text, or "" if the time is fine
+function checkTime(date, time, cutoff) {
+  if (time < OPEN_TIME || time > CLOSE_TIME) {
+    return "We deliver from 1:00 PM to 9:00 PM";
+  }
+
+  const now = new Date();
+  if (date !== toDateInputValue(now)) return "";
+
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  if (cutoff && nowMinutes >= toMinutes(cutoff)) {
+    return "Today's orders are closed. Choose another date";
+  }
+  if (toMinutes(time) < nowMinutes + NOTICE_MINUTES) {
+    return "Choose a time at least 2 hours from now";
+  }
+  return "";
+}
+
 function CheckoutPage() {
-  const { items, subtotal, promo } = useCart();
-  const slotsReq = useFetch(getDeliverySlots);
+  const { items, subtotal, promo, itemCount } = useCart();
+  const navigate = useNavigate();
+  const cookReq = useFetch(getCookProfile);
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
 
@@ -41,8 +74,6 @@ function CheckoutPage() {
     return <Navigate to="/cart" replace />;
   }
 
-  const slots = (slotsReq.data || []).filter((slot) => slot.is_active);
-
   const promoAllowed = promo && subtotal >= (promo.min_order_amount || 0);
   const discount = calculateDiscount(subtotal, promoAllowed ? promo : null);
   const total = calculateTotal(subtotal, discount, DELIVERY_CHARGES);
@@ -50,9 +81,11 @@ function CheckoutPage() {
   // Your validators + one extra check: is the slot still open?
   function validate(values) {
     const result = validateCheckout(values);
-    const slot = slots.find((s) => String(s.id) === values.slotId);
-    if (slot && !isSlotAvailable(slot, values.date)) {
-      result.slotId = "This time is closed. Please choose another";
+    // slotId now holds the typed time, like "18:30"
+    if (values.slotId) {
+      const cutoff = cookReq.data?.preorder_cutoff_time;
+      const problem = checkTime(values.date, values.slotId, cutoff);
+      if (problem) result.slotId = problem;
     }
     return result;
   }
@@ -60,10 +93,11 @@ function CheckoutPage() {
   function handleChange(e) {
     const { name, value } = e.target;
     const next = { ...form, [name]: value };
-    // A new date may close the old slot, so reset it
-    if (name === "date") next.slotId = "";
     setForm(next);
-    setErrors({ ...errors, [name]: undefined });
+    const cleared = { ...errors, [name]: undefined };
+    // A new date can make an old time error wrong
+    if (name === "date") cleared.slotId = undefined;
+    setErrors(cleared);
   }
 
   function handleBlur(e) {
@@ -86,7 +120,37 @@ function CheckoutPage() {
     setErrors(result);
     if (Object.keys(result).length > 0) return;
 
-    console.log("Order form data:", cleanForm);
+    const dateOption = getDateOptions().find((o) => o.value === cleanForm.date);
+
+    // Page left open past midnight: the old date is gone
+    if (!dateOption) {
+      setErrors({ date: "Please choose the date again" });
+      return;
+    }
+
+    const deliveryText = `${dateOption.label}, ${to12Hour(cleanForm.slotId)}`;
+
+    const message = buildWhatsAppMessage({
+      customer: cleanForm,
+      items,
+      totals: { subtotal, discount, delivery: DELIVERY_CHARGES, total },
+      deliveryText,
+    });
+    const link = buildWhatsAppLink(cookReq.data.phone_whatsapp, message);
+
+    sessionStorage.setItem(
+      "lastOrder",
+      JSON.stringify({
+        link,
+        total,
+        customerName: cleanForm.name,
+        deliveryText,
+        itemCount,
+      }),
+    );
+
+    window.open(link, "_blank", "noopener,noreferrer");
+    navigate("/confirmation");
   }
 
   // Props that every field needs
@@ -111,21 +175,9 @@ function CheckoutPage() {
     );
   }
 
-  const allClosed =
-    form.date &&
-    slots.length > 0 &&
-    slots.every((slot) => !isSlotAvailable(slot, form.date));
-
   return (
     <main className="checkout-page">
       <h1>Checkout</h1>
-
-      {slotsReq.error && (
-        <ErrorMessage
-          message="Could not load delivery times."
-          onRetry={slotsReq.refetch}
-        />
-      )}
 
       <form className="checkout-page__form" onSubmit={handleSubmit} noValidate>
         <label htmlFor="name">Name</label>
@@ -149,33 +201,33 @@ function CheckoutPage() {
         />
         {showError("address")}
 
-        <label htmlFor="date">Delivery date</label>
-        <select {...fieldProps("date")}>
-          <option value="">Choose a date</option>
+        <fieldset
+          className="checkout-page__group"
+          aria-describedby={errors.date ? "date-error" : undefined}
+        >
+          <legend>Delivery date</legend>
           {getDateOptions().map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
+            <label key={option.value} className="checkout-page__chip">
+              <input
+                type="radio"
+                name="date"
+                value={option.value}
+                checked={form.date === option.value}
+                onChange={handleChange}
+              />
+              <span>{option.label}</span>
+            </label>
           ))}
-        </select>
+        </fieldset>
         {showError("date")}
 
-        <label htmlFor="slotId">Time slot</label>
-        <select {...fieldProps("slotId")} disabled={!form.date}>
-          <option value="">
-            {slotsReq.loading ? "Loading..." : "Choose a time"}
-          </option>
-          {slots.map((slot) => {
-            const open = isSlotAvailable(slot, form.date);
-            return (
-              <option key={slot.id} value={slot.id} disabled={!open}>
-                {slot.label} ({slot.start_time} - {slot.end_time})
-                {open ? "" : " - Closed"}
-              </option>
-            );
-          })}
-        </select>
-        {allClosed && <p>Today is fully closed. Please pick tomorrow 🌙</p>}
+        <label htmlFor="slotId">Delivery time (1:00 PM to 9:00 PM)</label>
+        <input
+          type="time"
+          min={OPEN_TIME}
+          max={CLOSE_TIME}
+          {...fieldProps("slotId")}
+        />
         {showError("slotId")}
 
         <label htmlFor="notes">Notes (optional)</label>
@@ -190,7 +242,11 @@ function CheckoutPage() {
 
         <p>Payment: Cash on Delivery</p>
 
-        <button type="submit" className="checkout-page__button">
+        <button
+          type="submit"
+          className="checkout-page__button"
+          disabled={!cookReq.data}
+        >
           Order on WhatsApp
         </button>
       </form>
