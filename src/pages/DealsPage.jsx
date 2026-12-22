@@ -3,19 +3,33 @@ import { getDeals, getDishes } from "../services/api";
 import { isDealActive } from "../utils/isDealActive";
 import DealCard from "../components/deals/DealCard";
 import "./DealsPage.css";
+import usePageTitle from "../hooks/usePageTitle";
+import Loader from "../components/common/Loader";
+import ErrorMessage from "../components/common/ErrorMessage";
 
 function DealsPage() {
   const deals = useFetch(getDeals);
   const dishes = useFetch(getDishes);
+  usePageTitle("Deals");
 
   if (deals.loading || dishes.loading) {
-    return <main className="deals-page">Loading tasty deals...</main>;
+    return (
+      <main className="deals-page">
+        <Loader text="Loading tasty deals..." />
+      </main>
+    );
   }
 
   if (deals.error || dishes.error) {
     return (
       <main className="deals-page" role="alert">
-        {deals.error || dishes.error}
+        <ErrorMessage
+          message={deals.error || dishes.error}
+          onRetry={() => {
+            deals.refetch();
+            dishes.refetch();
+          }}
+        />
       </main>
     );
   }

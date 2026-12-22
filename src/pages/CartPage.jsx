@@ -7,12 +7,14 @@ import PromoCodeBox from "../components/cart/PromoCodeBox";
 import { calculateDiscount, calculateTotal } from "../utils/pricing";
 import { formatPrice } from "../utils/formatPrice";
 import "./CartPage.css";
+import usePageTitle from "../hooks/usePageTitle";
 import { DELIVERY_CHARGES, MINIMUM_ORDER } from "../utils/cartRules";
 import PreorderNotice from "../components/common/PreorderNotice";
 
 function CartPage() {
   const { items, subtotal, promo, setQuantity, removeItem, clearCart } =
     useCart();
+  usePageTitle("Cart");
 
   // Empty cart
   if (items.length === 0) {

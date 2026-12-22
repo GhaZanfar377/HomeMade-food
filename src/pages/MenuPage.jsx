@@ -13,6 +13,7 @@ import FilterBar from "../components/menu/FilterBar";
 import DishCard from "../components/menu/DishCard";
 import DishModal from "../components/menu/DishModal";
 import "./MenuPage.css";
+import usePageTitle from "../hooks/usePageTitle";
 
 function MenuPage() {
   // 1) Fetch data
@@ -21,6 +22,7 @@ function MenuPage() {
   const dealsReq = useFetch(getDeals);
 
   const { addItem } = useCart();
+  usePageTitle("Menu");
 
   // Tell the cart that this item is a dish
   function addToCart(dish, quantity = 1) {

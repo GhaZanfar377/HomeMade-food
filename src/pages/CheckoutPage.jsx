@@ -4,8 +4,8 @@ import {
   buildWhatsAppMessage,
   buildWhatsAppLink,
 } from "../utils/buildWhatsAppMessage";
-import useFetch from "../hooks/useFetch";
-import { getCookProfile } from "../services/api";
+import usePageTitle from "../hooks/usePageTitle";
+import cookProfile from "../data/cookProfile.json";
 import { useCart } from "../context/CartContext";
 import CartSummary from "../components/cart/CartSummary";
 import { toDateInputValue, to12Hour } from "../utils/dateHelpers";
@@ -65,7 +65,7 @@ function checkTime(date, time, cutoff) {
 function CheckoutPage() {
   const { items, subtotal, promo, itemCount } = useCart();
   const navigate = useNavigate();
-  const cookReq = useFetch(getCookProfile);
+  usePageTitle("Checkout");
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
 
@@ -83,7 +83,7 @@ function CheckoutPage() {
     const result = validateCheckout(values);
     // slotId now holds the typed time, like "18:30"
     if (values.slotId) {
-      const cutoff = cookReq.data?.preorder_cutoff_time;
+      const cutoff = cookProfile.preorder_cutoff_time;
       const problem = checkTime(values.date, values.slotId, cutoff);
       if (problem) result.slotId = problem;
     }
@@ -136,7 +136,7 @@ function CheckoutPage() {
       totals: { subtotal, discount, delivery: DELIVERY_CHARGES, total },
       deliveryText,
     });
-    const link = buildWhatsAppLink(cookReq.data.phone_whatsapp, message);
+    const link = buildWhatsAppLink(cookProfile.phone_whatsapp, message);
 
     sessionStorage.setItem(
       "lastOrder",
@@ -242,11 +242,7 @@ function CheckoutPage() {
 
         <p>Payment: Cash on Delivery</p>
 
-        <button
-          type="submit"
-          className="checkout-page__button"
-          disabled={!cookReq.data}
-        >
+        <button type="submit" className="checkout-page__button">
           Order on WhatsApp
         </button>
       </form>
