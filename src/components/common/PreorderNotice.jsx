@@ -1,15 +1,10 @@
 import { FiClock } from "react-icons/fi";
-import useFetch from "../../hooks/useFetch";
-import { getCookProfile } from "../../services/api";
+import { contactInfo } from "../../data/contactInfo";
 import { to12Hour } from "../../utils/dateHelpers";
 import "./PreorderNotice.css";
 
 function PreorderNotice() {
-  const { data } = useFetch(getCookProfile);
-  const lastCutoff = data?.preorder_cutoff_time;
-
-  // Nothing to show while loading or on error
-  if (!lastCutoff) return null;
+  const lastCutoff = contactInfo.preorderCutoff;
 
   return (
     <p className="preorder-notice">
