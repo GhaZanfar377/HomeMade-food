@@ -1,4 +1,5 @@
 import Rating from "../common/Rating";
+import { formatDate } from "../../utils/dateHelpers";
 import "./ReviewCard.css";
 
 function ReviewCard({ review }) {
@@ -6,7 +7,9 @@ function ReviewCard({ review }) {
     <div className="review-card">
       <div className="review-card-top">
         <strong className="review-card-name">{review.customer_name}</strong>
-        <span className="review-card-date">{review.created_at}</span>
+        <span className="review-card-date">
+          {formatDate(review.created_at)}
+        </span>
       </div>
 
       <Rating value={review.rating} showNumber={false} />

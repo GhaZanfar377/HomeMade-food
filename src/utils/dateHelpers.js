@@ -12,3 +12,12 @@ export function to12Hour(time) {
   const period = hour >= 12 ? "PM" : "AM";
   return `${hour % 12 || 12}:${String(minute).padStart(2, "0")} ${period}`;
 }
+
+// "2026-11-20" becomes "20 Nov 2026"
+export function formatDate(date) {
+  return new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
