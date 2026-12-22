@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { FaCheck } from "react-icons/fa";
 import { useCart } from "../../context/CartContext";
 import { validatePromo } from "../../services/api";
 import { formatPrice } from "../../utils/formatPrice";
@@ -107,7 +108,8 @@ function DealCard({ deal, dishes }) {
             className={`deal-card__message ${result.ok ? "deal-card__message--success" : "deal-card__message--error"}`}
             role="status"
           >
-            {result.text} <Link to="/cart">View cart</Link>
+            {result.ok && <FaCheck aria-hidden="true" />} {result.text}{" "}
+            <Link to="/cart">View cart</Link>
           </p>
         )}
       </div>

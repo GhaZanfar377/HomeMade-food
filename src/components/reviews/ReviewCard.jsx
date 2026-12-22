@@ -6,7 +6,7 @@ function ReviewCard({ review }) {
     <div className="review-card">
       <div className="review-card-top">
         <strong className="review-card-name">{review.customer_name}</strong>
-        <span className="review-card-date">{review.date}</span>
+        <span className="review-card-date">{review.created_at}</span>
       </div>
 
       <Rating value={review.rating} showNumber={false} />

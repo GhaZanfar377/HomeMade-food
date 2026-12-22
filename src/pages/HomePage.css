@@ -1,0 +1,64 @@
+.home-section {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-4);
+}
+
+.home-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.home-section-head h2 {
+  font-family: var(--font-heading);
+}
+
+.home-section-head a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* 1 column on phones, more on bigger screens */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-5);
+}
+
+.home-cta {
+  padding: var(--space-7) var(--space-4);
+  text-align: center;
+  color: var(--color-white);
+  background: var(--color-primary-dark);
+}
+
+.home-cta h2 {
+  color: var(--color-white);
+  font-family: var(--font-heading);
+}
+
+.home-cta p {
+  margin: var(--space-3) 0 var(--space-5);
+}
+
+/* keep icons on the same line as the text */
+.home-cta h2 svg,
+.home-section p svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: var(--space-2);
+}
+
+.home-cta-button {
+  display: inline-block;
+  padding: var(--space-3) var(--space-6);
+  color: var(--color-primary-dark);
+  background: var(--color-white);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  text-decoration: none;
+}

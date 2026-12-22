@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaUtensils, FaStar, FaPlus } from "react-icons/fa";
+import { FaUtensils, FaStar, FaPlus, FaCheck } from "react-icons/fa";
 import { formatPrice } from "../../utils/formatPrice";
 import { useCart } from "../../context/CartContext";
 import "./DishCard.css";
@@ -23,7 +23,7 @@ function DishCard({ dish, onSelect }) {
 
   // Lets keyboard users open the card with Enter
   function handleKeyDown(e) {
-    if (e.key === "Enter") onSelect(dish);
+    if (e.key === "Enter" && e.target === e.currentTarget) onSelect(dish);
   }
 
   return (
@@ -49,11 +49,13 @@ function DishCard({ dish, onSelect }) {
 
         <div className="dish-card-meta">
           <span>
-            <FaUtensils /> {dish.serving_size}
+            <FaUtensils /> {dish.serves}
           </span>
-          <span>
-            <FaStar className="dish-card-star" /> {dish.rating}
-          </span>
+          {dish.rating && (
+            <span>
+              <FaStar className="dish-card-star" /> {dish.rating}
+            </span>
+          )}
         </div>
 
         <div className="dish-card-footer">
@@ -66,7 +68,9 @@ function DishCard({ dish, onSelect }) {
             {soldOut ? (
               "Unavailable"
             ) : added ? (
-              "Added! ✅"
+              <>
+                <FaCheck /> Added!
+              </>
             ) : (
               <>
                 <FaPlus /> Add
