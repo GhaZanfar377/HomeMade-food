@@ -56,3 +56,62 @@
   gap: var(--space-3);
   text-align: left;
 }
+
+.contact-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: var(--space-3) auto 0;
+  background: var(--color-accent);
+  border-radius: var(--radius-full);
+}
+
+/* Each section becomes a soft card */
+.contact-section {
+  margin-top: var(--space-5);
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-section h2 svg {
+  color: var(--color-primary);
+}
+
+.contact-tag {
+  background: var(--color-background);
+  font-weight: 600;
+}
+
+/* Milk curtain on the WhatsApp button */
+.contact-whatsapp {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.15s ease;
+}
+
+.contact-whatsapp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fffaf0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.12s ease-out;
+}
+
+.contact-whatsapp:hover {
+  color: var(--color-success);
+  box-shadow: inset 0 0 0 2px var(--color-success);
+  transition: color 0.35s ease;
+}
+
+.contact-whatsapp:hover::before {
+  transform: scaleY(1);
+  transition: transform 0.35s ease;
+}

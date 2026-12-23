@@ -4,6 +4,7 @@ import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
 import "./Layout.css";
 import PageIntro from "./PageIntro";
+import WhatsAppButton from "./WhatsAppButton";
 
 // Every page is shown inside <Outlet />
 function Layout() {
@@ -17,6 +18,7 @@ function Layout() {
         </PageIntro>
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }

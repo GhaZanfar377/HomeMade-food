@@ -1,0 +1,24 @@
+.whatsapp-float {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-success);
+  color: #ffffff;
+  font-size: 1.9rem;
+  box-shadow: var(--shadow-lg);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  background: #fffaf0;
+  color: var(--color-success);
+}

@@ -1,0 +1,30 @@
+.about-page {
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-7);
+  text-align: center;
+}
+
+.about-page__intro {
+  max-width: 55ch;
+  margin: var(--space-4) auto var(--space-6);
+}
+
+.about-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.about-page__card {
+  padding: var(--space-5);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.about-page__card svg {
+  margin: 0 auto var(--space-3);
+  font-size: 2rem;
+  color: var(--color-primary);
+}
