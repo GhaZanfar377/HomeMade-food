@@ -1,0 +1,165 @@
+/* Animations run only if the user has not asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Hero text comes up one by one */
+  .hero-content > * {
+    animation: rise 0.7s ease both;
+  }
+  .hero-content > :nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .hero-content > :nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  /* Buttons feel pressed */
+  .btn,
+  .hero-button,
+  .home-cta-button,
+  .dish-card-add,
+  .deal-card__button,
+  .reviews-filter,
+  .cart-page__button {
+    transition:
+      transform 0.15s ease,
+      background-color 0.2s ease;
+  }
+  .btn:active,
+  .hero-button:active,
+  .home-cta-button:active,
+  .dish-card-add:active,
+  .deal-card__button:active,
+  .reviews-filter:active,
+  .cart-page__button:active {
+    transform: scale(0.95);
+  }
+
+  /* Home sections appear on scroll (only in browsers that support it) */
+  @supports (animation-timeline: view()) {
+    .home-section {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/* ---------- Milk curtain: rises from the bottom ---------- */
+body
+  :is(
+    .btn,
+    .hero-button,
+    .home-cta-button,
+    .dish-card-add,
+    .deal-card__button,
+    .reviews-filter,
+    .cart-page__button,
+    .review-deck__button
+  ) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+body
+  :is(
+    .btn,
+    .hero-button,
+    .home-cta-button,
+    .dish-card-add,
+    .deal-card__button,
+    .reviews-filter,
+    .cart-page__button,
+    .review-deck__button
+  )::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fffaf0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.12s ease-out;
+}
+
+@media (hover: hover) {
+  body
+    :is(
+      .btn,
+      .hero-button,
+      .home-cta-button,
+      .dish-card-add,
+      .deal-card__button,
+      .reviews-filter,
+      .cart-page__button,
+      .review-deck__button
+    ):hover:not(:disabled) {
+    color: var(--color-primary);
+    box-shadow: inset 0 0 0 2px var(--color-primary);
+  }
+
+  body
+    :is(
+      .btn,
+      .hero-button,
+      .home-cta-button,
+      .dish-card-add,
+      .deal-card__button,
+      .reviews-filter,
+      .cart-page__button,
+      .review-deck__button
+    ):hover:not(:disabled)::before {
+    transform: scaleY(1);
+  }
+
+  /* This button is already white, so it gets a saffron curtain */
+  body .home-cta-button::before {
+    background: #ffe2a8;
+  }
+}
+
+/* Slow only while the mouse is on the button */
+@media (hover: hover) {
+  body
+    :is(
+      .btn,
+      .hero-button,
+      .home-cta-button,
+      .dish-card-add,
+      .deal-card__button,
+      .reviews-filter,
+      .cart-page__button,
+      .review-deck__button
+    ):hover:not(:disabled) {
+    transition:
+      color 0.35s ease,
+      transform 0.15s ease;
+  }
+
+  body
+    :is(
+      .btn,
+      .hero-button,
+      .home-cta-button,
+      .dish-card-add,
+      .deal-card__button,
+      .reviews-filter,
+      .cart-page__button,
+      .review-deck__button
+    ):hover:not(:disabled)::before {
+    transition: transform 0.35s ease;
+  }
+}

@@ -1,0 +1,17 @@
+.deal-deck .review-deck__card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Cancel the review-only zoom */
+.deal-deck .review-deck__card > :last-child {
+  flex: 1;
+  zoom: 1;
+}
+
+/* Stops the browser from dragging the photo itself */
+.deal-deck img {
+  pointer-events: none;
+}

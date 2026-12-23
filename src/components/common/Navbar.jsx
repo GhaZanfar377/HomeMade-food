@@ -1,10 +1,11 @@
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import "./Navbar.css";
+import { FaUtensils } from "react-icons/fa";
+import { FiShoppingCart } from "react-icons/fi";
 // Change these to your real kitchen name and emoji
 const KITCHEN_NAME = "Home Kitchen";
-const KITCHEN_EMOJI = "🍛";
 
 const navLinks = [
   { to: "/", label: "Home", end: true },
@@ -15,7 +16,34 @@ const navLinks = [
   { to: "/contact", label: "Contact" },
 ];
 
+// Put the line under one link
+function moveLine(line, link) {
+  line.style.width = link ? `${link.offsetWidth}px` : "0px";
+  if (link) line.style.transform = `translateX(${link.offsetLeft}px)`;
+}
+
 function Navbar() {
+  const { pathname } = useLocation();
+  const navRef = useRef(null);
+  const lineRef = useRef(null);
+
+  const moveToActive = () =>
+    moveLine(
+      lineRef.current,
+      navRef.current.querySelector(".navbar-link.active"),
+    );
+
+  useEffect(() => {
+    const update = () =>
+      moveLine(
+        lineRef.current,
+        navRef.current.querySelector(".navbar-link.active"),
+      );
+    update();
+    document.fonts.ready.then(update); // fonts change link widths
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [pathname]);
   // Real number from the cart
   const { itemCount } = useCart();
 
@@ -30,17 +58,22 @@ function Navbar() {
       <div className="navbar-inner">
         {/* Logo / kitchen name */}
         <Link to="/" className="navbar-logo" onClick={closeMenu}>
-          <span>{KITCHEN_EMOJI}</span> {KITCHEN_NAME}
+          <FaUtensils aria-hidden="true" /> {KITCHEN_NAME}
         </Link>
 
         {/* Links (hidden on mobile until the hamburger is pressed) */}
-        <nav className={menuOpen ? "navbar-links open" : "navbar-links"}>
+        <nav
+          ref={navRef}
+          onMouseLeave={moveToActive}
+          className={menuOpen ? "navbar-links open" : "navbar-links"}
+        >
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end={link.end}
               onClick={closeMenu}
+              onMouseEnter={(e) => moveLine(lineRef.current, e.currentTarget)}
               className={({ isActive }) =>
                 isActive ? "navbar-link active" : "navbar-link"
               }
@@ -48,6 +81,7 @@ function Navbar() {
               {link.label}
             </NavLink>
           ))}
+          <span ref={lineRef} className="navbar-indicator" aria-hidden="true" />
         </nav>
 
         {/* Cart + hamburger */}
@@ -58,7 +92,7 @@ function Navbar() {
             onClick={closeMenu}
             aria-label="Cart"
           >
-            🛒
+            <FiShoppingCart aria-hidden="true" />
             <span className="navbar-badge">{itemCount}</span>
           </Link>
 

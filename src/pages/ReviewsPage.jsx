@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaRegCommentDots } from "react-icons/fa";
-import ReviewCard from "../components/reviews/ReviewCard";
+import ReviewDeck from "../components/reviews/ReviewDeck";
 import Rating from "../components/common/Rating";
 import Loader from "../components/common/Loader";
 import ErrorMessage from "../components/common/ErrorMessage";
@@ -91,14 +91,7 @@ function ReviewsPage() {
           <p>No reviews here yet. Check back soon!</p>
         </div>
       ) : (
-        <div className="reviews-grid">
-          {shown.map((review) => (
-            <div className="reviews-item" key={review.id}>
-              <p className="reviews-label">{getLabel(review)}</p>
-              <ReviewCard review={review} />
-            </div>
-          ))}
-        </div>
+        <ReviewDeck key={filter} reviews={shown} getLabel={getLabel} />
       )}
     </div>
   );

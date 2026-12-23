@@ -117,3 +117,59 @@
     border-bottom-color: var(--color-primary, #d35400);
   }
 }
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+}
+
+/* Easy to tap: at least 44 x 44 */
+.navbar-cart,
+.navbar-hamburger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.navbar-badge {
+  top: 0;
+  right: -4px;
+}
+
+@media (min-width: 768px) {
+  .navbar-hamburger {
+    display: none;
+  }
+}
+
+.navbar-indicator {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .navbar-links {
+    position: relative;
+  }
+
+  .navbar-link.active {
+    border-bottom-color: transparent; /* the sliding line replaces it */
+  }
+
+  .navbar-indicator {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    transition:
+      transform 0.35s ease,
+      width 0.35s ease;
+  }
+}
