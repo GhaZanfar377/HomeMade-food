@@ -25,58 +25,62 @@ function ContactPage() {
     <div className="contact-page">
       <h1 className="contact-title">Contact us</h1>
 
-      <a
-        className="contact-whatsapp"
-        href={whatsappLink}
-        target="_blank"
-        rel="noreferrer"
-      >
-        <FaWhatsapp aria-hidden="true" /> Chat on WhatsApp
-      </a>
+      <div className="contact-layout">
+        <div className="contact-info">
+          <a
+            className="contact-whatsapp"
+            href={whatsappLink}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FaWhatsapp aria-hidden="true" /> Chat on WhatsApp
+          </a>
 
-      <section className="contact-section">
-        <h2>
-          <FiClock aria-hidden="true" /> Working hours
-        </h2>
-        <p>{contactInfo.workingHours}</p>
-      </section>
+          <section className="contact-section">
+            <h2>
+              <FiClock aria-hidden="true" /> Working hours
+            </h2>
+            <p>{contactInfo.workingHours}</p>
+          </section>
 
-      <section className="contact-section">
-        <h2>
-          <FiMapPin aria-hidden="true" /> Delivery areas
-        </h2>
-        <ul className="contact-tags">
-          {contactInfo.deliveryAreas.map((area) => (
-            <li className="contact-tag" key={area}>
-              {area}
-            </li>
-          ))}
-        </ul>
-      </section>
+          <section className="contact-section">
+            <h2>
+              <FiMapPin aria-hidden="true" /> Delivery areas
+            </h2>
+            <ul className="contact-tags">
+              {contactInfo.deliveryAreas.map((area) => (
+                <li className="contact-tag" key={area}>
+                  {area}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
 
-      <section className="contact-section">
-        <h2>Common questions</h2>
-        {faqs.loading ? (
-          <Loader text="Loading questions..." />
-        ) : faqs.error ? (
-          <ErrorMessage
-            message={faqs.error}
-            onRetry={() => window.location.reload()}
-          />
-        ) : (
-          <div className="contact-faqs">
-            {(faqs.data || []).map((faq) => (
-              <FaqItem
-                key={faq.id}
-                question={faq.question}
-                answer={faq.answer}
-                isOpen={openId === faq.id}
-                onToggle={() => setOpenId(openId === faq.id ? null : faq.id)}
-              />
-            ))}
-          </div>
-        )}
-      </section>
+        <section className="contact-section">
+          <h2>Common questions</h2>
+          {faqs.loading ? (
+            <Loader text="Loading questions..." />
+          ) : faqs.error ? (
+            <ErrorMessage
+              message={faqs.error}
+              onRetry={() => window.location.reload()}
+            />
+          ) : (
+            <div className="contact-faqs">
+              {(faqs.data || []).map((faq) => (
+                <FaqItem
+                  key={faq.id}
+                  question={faq.question}
+                  answer={faq.answer}
+                  isOpen={openId === faq.id}
+                  onToggle={() => setOpenId(openId === faq.id ? null : faq.id)}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

@@ -102,3 +102,8 @@
 .dish-card-star {
   color: #f5a623; /* gold star */
 }
+
+.dish-card-image {
+  height: auto;
+  aspect-ratio: 4 / 3; /* taller as the card gets wider */
+}

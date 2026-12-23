@@ -9,3 +9,96 @@
   gap: var(--space-5);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
 }
+/* ---------- Calm two-column layout ---------- */
+.contact-page {
+  max-width: 1040px;
+}
+
+.contact-layout,
+.contact-info {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.contact-layout {
+  align-items: start; /* left side does not stretch when FAQ opens */
+  margin-top: var(--space-6);
+  text-align: left;
+}
+
+.contact-layout .contact-section {
+  margin: 0;
+  padding: var(--space-5);
+}
+
+.contact-layout .contact-section h2 {
+  justify-content: flex-start;
+  font-size: var(--font-size-lg);
+}
+
+.contact-layout .contact-tags {
+  justify-content: flex-start;
+}
+
+.contact-layout .contact-whatsapp {
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .contact-layout {
+    grid-template-columns: 2fr 3fr;
+  }
+}
+
+/* ---------- Uniform widths on all screens ---------- */
+.contact-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.contact-info {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* WhatsApp button: same width as the cards, not too big */
+.contact-layout .contact-whatsapp {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-base);
+  border-radius: var(--radius-md);
+}
+
+/* Delivery areas: a simple list, not fake buttons */
+.contact-layout .contact-tags {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+.contact-layout .contact-tag {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-weight: 500;
+}
+
+.contact-layout .contact-tag::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+@media (min-width: 768px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}

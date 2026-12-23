@@ -95,3 +95,15 @@
 .deal-card__body > code {
   margin-top: auto;
 }
+
+.deal-card__image {
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 768px) {
+  .deal-card__image {
+    height: 300px;
+    aspect-ratio: auto;
+  }
+}

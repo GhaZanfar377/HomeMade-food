@@ -22,7 +22,7 @@ const SOCIALS = [
 const KITCHEN_NAME = "Home Kitchen";
 const CONTACT = {
   phone: "+92 300 1234567",
-  email: "hello@gharkakhana.pk",
+  email: "hello@homekitechen.com",
   city: "Bahawalpur, Pakistan",
 };
 

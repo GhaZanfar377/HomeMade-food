@@ -192,6 +192,45 @@
     max-width: 640px;
     max-height: 90vh;
     border-radius: 16px;
+    animation: dish-modal-rise 0.3s ease;
+  }
+}
+
+/* Dark background fades in */
+.dish-modal-overlay {
+  animation: dish-modal-fade 0.3s ease;
+}
+
+@keyframes dish-modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Laptop: the box rises a little and grows */
+@keyframes dish-modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+}
+
+/* For people who want less motion */
+@media (prefers-reduced-motion: reduce) {
+  .dish-modal-overlay,
+  .dish-modal {
     animation: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .dish-modal {
+    max-width: 520px;
+  }
+
+  .dish-modal-image {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    flex-shrink: 0;
   }
 }

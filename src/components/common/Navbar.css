@@ -173,3 +173,15 @@
       width 0.35s ease;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .navbar-badge {
+    animation: badge-pop 0.35s ease;
+  }
+}
+
+@keyframes badge-pop {
+  50% {
+    transform: scale(1.5);
+  }
+}

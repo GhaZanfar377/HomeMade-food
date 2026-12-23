@@ -74,3 +74,19 @@
     font-size: 3.25rem;
   }
 }
+
+.hero {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-image {
+    animation: hero-zoom 6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hero-zoom {
+  to {
+    transform: scale(1.18);
+  }
+}

@@ -93,7 +93,9 @@ function Navbar() {
             aria-label="Cart"
           >
             <FiShoppingCart aria-hidden="true" />
-            <span className="navbar-badge">{itemCount}</span>
+            <span key={itemCount} className="navbar-badge">
+              {itemCount}
+            </span>
           </Link>
 
           <button
