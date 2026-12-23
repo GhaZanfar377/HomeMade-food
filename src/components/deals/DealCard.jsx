@@ -60,7 +60,12 @@ function DealCard({ deal, dishes }) {
 
   return (
     <article className="deal-card">
-      <img className="deal-card__image" src={deal.image} alt={deal.title} />
+      <img
+        className="deal-card__image"
+        src={deal.image}
+        alt={deal.title}
+        loading="lazy"
+      />
 
       <div className="deal-card__body">
         <span className="deal-card__badge">{getBadge(deal)}</span>

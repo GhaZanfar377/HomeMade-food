@@ -16,7 +16,15 @@ async function request(path, options = {}) {
     ...options,
     headers: { Accept: "application/json", ...options.headers },
   });
-  if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+  if (!response.ok) {
+    // Read the message Laravel sent (if any)
+    const body = await response.json().catch(() => ({}));
+    const error = new Error(
+      body.message || `Request failed: ${response.status}`,
+    );
+    error.status = response.status;
+    throw error;
+  }
   const json = await response.json();
   return json.data ?? json; // Laravel wraps lists in { data: [...] }
 }
@@ -29,7 +37,21 @@ async function getList(path, mockData) {
 }
 export const getCategories = () => getList("/categories", categories);
 export const getDishes = () => getList("/dishes", dishes);
-export const getDeals = () => getList("/deals", deals);
+// Change the backend's deal shape into the shape our app uses
+function toAppDeal(deal) {
+  return {
+    ...deal,
+    title: deal.name,
+    type: deal.deal_type,
+    image: deal.items?.[0]?.dish?.image, // use the first dish's photo
+    dish_ids: (deal.items || []).map((item) => item.dish_id),
+  };
+}
+
+export async function getDeals() {
+  const list = await getList("/deals", deals);
+  return USE_MOCK ? list : list.map(toAppDeal);
+}
 export const getReviews = () => getList("/reviews", reviews);
 export const getDeliverySlots = () => getList("/delivery-slots", deliverySlots);
 export const getFaqs = () => getList("/faqs", faqs);
@@ -41,11 +63,28 @@ export async function validatePromo(code, subtotal) {
   const cleanCode = code.trim();
 
   if (!USE_MOCK) {
-    return request("/promo/validate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: cleanCode, subtotal }),
-    });
+    try {
+      const data = await request("/promo/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ promo_code: cleanCode, order_amount: subtotal }),
+      });
+      // Change his field names into the names our app uses
+      return {
+        valid: true,
+        message: "Promo code applied!",
+        code: data.promo_code,
+        type: data.discount_type,
+        value: data.discount_value,
+        min_order_amount: data.min_order_amount || 0,
+      };
+    } catch (error) {
+      // 422 means "bad code" or "order too small"
+      if (error.status === 422) {
+        return { valid: false, message: error.message };
+      }
+      throw error; // server down etc.
+    }
   }
 
   await wait();
