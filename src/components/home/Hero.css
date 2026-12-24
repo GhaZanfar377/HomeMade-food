@@ -90,3 +90,16 @@
     transform: scale(1.18);
   }
 }
+
+@media (min-width: 1024px) {
+  .hero {
+    min-height: 0;
+    aspect-ratio: 1920 / 700;
+  }
+
+  .hero-image {
+    object-fit: cover; /* fills the full width */
+    object-position: center; /* try "center 70%" to show more of the bottom */
+    animation: none;
+  }
+}
