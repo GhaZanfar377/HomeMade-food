@@ -102,3 +102,43 @@
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
 }
+.deals-page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Laptop: side by side. Phone stays picture on top */
+@media (min-width: 768px) {
+  .deals-page__grid .deal-card {
+    flex-direction: row;
+  }
+
+  /* 1st, 3rd...: content left, picture right */
+  .deals-page__grid .deal-card:nth-child(odd) {
+    flex-direction: row-reverse;
+  }
+
+  .deals-page__grid .deal-card__image {
+    width: 50%;
+    height: 360px;
+    aspect-ratio: auto;
+  }
+
+  .deals-page__grid .deal-card__body {
+    justify-content: center;
+    padding: var(--space-6);
+  }
+
+  .deals-page__grid .deal-card__body > strong,
+  .deals-page__grid .deal-card__body > code {
+    margin-top: 0;
+  }
+}
+
+.deals-page__grid {
+  display: grid;
+  gap: 2.5rem; /* bigger number = more space */
+}

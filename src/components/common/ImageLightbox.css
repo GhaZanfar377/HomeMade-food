@@ -32,3 +32,25 @@
   font-size: 18px;
   cursor: pointer;
 }
+
+.lightbox {
+  display: flex;
+  overflow: auto;
+}
+
+.lightbox-image {
+  flex-shrink: 0;
+  margin: auto;
+  cursor: zoom-in;
+}
+
+.lightbox-image.is-zoomed {
+  width: 160vw;
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+.lightbox-close {
+  position: fixed;
+}

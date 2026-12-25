@@ -5,6 +5,7 @@ import { useCart } from "../../context/CartContext";
 import { validatePromo } from "../../services/api";
 import { formatPrice } from "../../utils/formatPrice";
 import "./DealCard.css";
+import ImageLightbox from "../common/ImageLightbox";
 
 // The small label on the card
 function getBadge(deal) {
@@ -17,6 +18,7 @@ function DealCard({ deal, dishes }) {
   const { subtotal, addItem, applyPromo } = useCart();
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null); // { ok, text }
+  const [viewing, setViewing] = useState(false); // is the photo open?
 
   const isCombo = deal.type === "combo";
 
@@ -62,10 +64,22 @@ function DealCard({ deal, dishes }) {
     <article className="deal-card">
       <img
         className="deal-card__image"
+        onClick={() => setViewing(true)}
+        onKeyDown={(e) => e.key === "Enter" && setViewing(true)}
+        tabIndex={0}
+        style={{ cursor: "pointer" }}
         src={deal.image}
         alt={deal.title}
         loading="lazy"
       />
+
+      {viewing && (
+        <ImageLightbox
+          src={deal.image}
+          alt={deal.title}
+          onClose={() => setViewing(false)}
+        />
+      )}
 
       <div className="deal-card__body">
         <span className="deal-card__badge">{getBadge(deal)}</span>

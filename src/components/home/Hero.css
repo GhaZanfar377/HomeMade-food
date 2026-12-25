@@ -94,12 +94,20 @@
 @media (min-width: 1024px) {
   .hero {
     min-height: 0;
-    aspect-ratio: 1920 / 700;
+    height: 440px; /* change only this to make it taller or shorter */
   }
 
   .hero-image {
-    object-fit: cover; /* fills the full width */
-    object-position: center; /* try "center 70%" to show more of the bottom */
-    animation: none;
+    object-position: center;
   }
+}
+
+/* Photos sit on top of each other and fade */
+.hero-image {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.hero-image.is-active {
+  opacity: 1;
 }

@@ -106,4 +106,7 @@
     height: 300px;
     aspect-ratio: auto;
   }
+  .deal-card__image:hover {
+    cursor: pointer;
+  }
 }

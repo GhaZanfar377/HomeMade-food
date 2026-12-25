@@ -1,7 +1,7 @@
 import useFetch from "../hooks/useFetch";
 import { getDeals, getDishes } from "../services/api";
 import { isDealActive } from "../utils/isDealActive";
-import DealDeck from "../components/deals/DealDeck";
+import DealCard from "../components/deals/DealCard";
 import "./DealsPage.css";
 import usePageTitle from "../hooks/usePageTitle";
 import Loader from "../components/common/Loader";
@@ -43,7 +43,11 @@ function DealsPage() {
       {activeDeals.length === 0 ? (
         <p>No deals right now. Please check again soon.</p>
       ) : (
-        <DealDeck deals={activeDeals} dishes={dishes.data} />
+        <div className="deals-page__grid">
+          {activeDeals.map((deal) => (
+            <DealCard key={deal.id} deal={deal} dishes={dishes.data} />
+          ))}
+        </div>
       )}
     </main>
   );
